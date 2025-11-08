@@ -1,0 +1,186 @@
+<!-- CLIENTTO LANDING PAGE - JAVASCRIPT -->
+<!-- Cole este código em outro Widget HTML no final da página -->
+
+<script>
+// Configurações - EDITE AQUI
+const WHATSAPP_URL = 'https://wa.me/5563999999999';
+const FORM_ENDPOINT = '/wp-json/clientto/v1/demo'; // ou seu endpoint externo
+const GA_ID = ''; // Seu Google Analytics ID
+
+// FAQ Accordion
+document.addEventListener('DOMContentLoaded', function() {
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', function() {
+      const faqItem = this.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      // Fechar todos
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Abrir o clicado se não estava ativo
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    });
+  });
+});
+
+// Máscara de telefone
+function phoneMask(input) {
+  let value = input.value.replace(/\D/g, '');
+  
+  if (value.length <= 10) {
+    value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+  } else {
+    value = value.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+  }
+  
+  input.value = value;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const phoneInputs = document.querySelectorAll('.phone-mask');
+  
+  phoneInputs.forEach(input => {
+    input.addEventListener('input', function() {
+      phoneMask(this);
+    });
+  });
+});
+
+// Formulário de demonstração
+document.addEventListener('DOMContentLoaded', function() {
+  const demoForm = document.getElementById('clientto-demo-form');
+  
+  if (demoForm) {
+    demoForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      // Loading state
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Enviando...';
+      
+      // Coletar dados
+      const formData = {
+        nome: document.getElementById('nome').value,
+        email: document.getElementById('email').value,
+        telefone: document.getElementById('telefone').value,
+        empresa: document.getElementById('empresa').value,
+        segmento: document.getElementById('segmento').value,
+        timestamp: new Date().toISOString()
+      };
+      
+      try {
+        // Enviar para o endpoint
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        if (response.ok) {
+          // Sucesso
+          alert('Demonstração solicitada com sucesso! Em breve entraremos em contato.');
+          this.reset();
+          
+          // Google Analytics Event
+          if (typeof gtag !== 'undefined' && GA_ID) {
+            gtag('event', 'generate_lead', {
+              event_category: 'Forms',
+              event_label: 'Demo Request'
+            });
+          }
+          
+          // Redirecionar para WhatsApp (opcional)
+          // window.open(WHATSAPP_URL, '_blank');
+        } else {
+          throw new Error('Erro ao enviar formulário');
+        }
+      } catch (error) {
+        console.error('Erro:', error);
+        alert('Ocorreu um erro ao enviar o formulário. Por favor, tente novamente ou entre em contato via WhatsApp.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+  }
+});
+
+// Smooth scroll para âncoras
+document.addEventListener('DOMContentLoaded', function() {
+  const links = document.querySelectorAll('a[href^="#"]');
+  
+  links.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      
+      if (href !== '#' && href !== '') {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  });
+});
+
+// Google Analytics (se configurado)
+if (GA_ID) {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+  
+  // Carregar script do GA
+  const gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(gaScript);
+}
+
+// Tracking de eventos
+document.addEventListener('DOMContentLoaded', function() {
+  // Track CTA clicks
+  const ctaButtons = document.querySelectorAll('.btn-primary');
+  ctaButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (typeof gtag !== 'undefined' && GA_ID) {
+        gtag('event', 'click', {
+          event_category: 'CTA',
+          event_label: this.textContent.trim()
+        });
+      }
+    });
+  });
+  
+  // Track WhatsApp click
+  const whatsappBtn = document.getElementById('whatsapp-button');
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', function() {
+      if (typeof gtag !== 'undefined' && GA_ID) {
+        gtag('event', 'click', {
+          event_category: 'Contact',
+          event_label: 'WhatsApp Float Button'
+        });
+      }
+    });
+  }
+});
+
+console.log('[Clientto] Landing page carregada com sucesso!');
+</script>
