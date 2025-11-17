@@ -44,7 +44,7 @@ export function Hero() {
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-border bg-card shadow-2xl">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/foto%2001-tb1CxKN4Vlxx4D55V4DA0AJ5pxyt8u.png"
+                src="/images/design-mode/foto%2001.png"
                 alt="Interface da plataforma Clientto"
                 fill
                 className="object-cover"

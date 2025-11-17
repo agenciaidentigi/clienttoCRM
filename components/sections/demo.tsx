@@ -94,7 +94,7 @@ export function Demo() {
               <CardContent>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted">
                   <Image
-                    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/foto%2002-utC3ZJSGs1vVZglwXWY2wlnDWrh4rJ.png"
+                    src="/images/design-mode/foto%2002.png"
                     alt="Tela de atendimentos do Clientto"
                     fill
                     className="object-cover"

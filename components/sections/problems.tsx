@@ -26,7 +26,7 @@ export function Problems() {
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl mb-4">
-            O problema que resolvemos
+            Os problemas que resolvemos
           </h2>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
